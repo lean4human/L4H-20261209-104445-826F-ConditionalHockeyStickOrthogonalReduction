@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint γ = 1 is included. Matrix algebras on empty index types add only cases with no normalized input states or no trace-preserving map from a nonempty input to an empty output.",
+      "clause": "channel-and-parameter",
+      "conclusion": "Under these hypotheses the two conditional coefficients must agree at the same channel and parameter, as written in the last two lines of the target.",
+      "definitions": "CStarMatrix represents the full complex matrix algebra of a finite system. CompletelyPositiveMap supplies complex linearity and complete positivity.",
+      "dependencies": "Mathlib provides the C-star matrix algebras and completely positive maps. The paper uses the channel convention of §2 and the real hockey-stick parameter of §5.",
+      "hypotheses": "The trace-preservation implication requires equality for every input operator. The subsequent implication imposes the closed lower bound γ ≥ 1.",
+      "nonvacuity": "The identity channel on two dimensions is CPTP and γ = 2 is an admissible choice beyond the trace-distance endpoint.",
+      "quantifiers": "The proposition ranges over both finite systems, every completely positive map with the displayed trace property, and every real γ at least one.",
+      "scope_and_credit": "Hirche, George, Nuradha and Wilde pose the general hockey-stick extension in arXiv v1 §9. Proposition 8 proves the conditional trace-distance specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At γ = 1 the expression is trace distance for trace-one states. Zero eigenvalues of the difference contribute zero, including for singular states.",
+      "clause": "hockey-stick-divergence",
+      "conclusion": "The resulting real number is Eγ with the arguments kept in the paper's order. This orientation matters because γ scales the second state.",
+      "definitions": "The expression takes the matrix positive part of the Hermitian difference ρ − γσ and then its trace. The trace is real on Hermitian matrices, so taking its real part gives the same value.",
+      "dependencies": "Mathlib supplies the positive part in the matrix order and the complex trace. The spectral positive-part convention is stated in Eq. (5.1).",
+      "hypotheses": "The states in the coefficient are positive semidefinite matrices. Complete positivity and partial trace preserve positivity, and real scalar multiplication preserves Hermiticity.",
+      "nonvacuity": "For two orthogonal rank-one projectors, the difference has a positive eigenvalue 1 and a negative eigenvalue −γ, so its positive-part trace equals 1.",
+      "quantifiers": "The definition applies on every finite complex matrix algebra used for the joint inputs, joint outputs, and reference marginals.",
+      "scope_and_credit": "The paper attributes the divergence definition in §5 to [52] and identifies its γ = 1 specialization as trace distance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-dimensional reference, the single block is the input matrix and the reference marginal is the scalar trace of that matrix.",
+      "clause": "reference-action-and-marginals",
+      "conclusion": "Taking an output reference-marginal entry is taking the trace of Φ on its input block. The trace-preservation hypothesis therefore identifies it with the corresponding input-marginal entry.",
+      "definitions": "At reference indices i₁ and j₁, amplify applies Φ to the matrix of system entries. Marginal sums the diagonal system entries at each fixed pair of reference indices.",
+      "dependencies": "The product basis implements id_R ⊗ N entrywise and implements Tr_A by the finite sum. Definition 2 and Remark 1 use these operations in Eqs. (2.14)–(2.16).",
+      "hypotheses": "The input density states use the reference-first indexing R × A. Complete positivity acts on the whole joint state, and trace preservation applies to every reference block.",
+      "nonvacuity": "On a product input ω ⊗ ρ, the block formula gives ω ⊗ Φ(ρ). With trace-one ρ, the partial trace is ω before and after the channel.",
+      "quantifiers": "For each finite reference system and pair of joint states the same channel acts on the system factor of both members of the pair.",
+      "scope_and_credit": "The two arbitrary reference marginals are the ones subtracted in the authors' conditional coefficient of Eq. (2.14).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty R × A has trace zero and yields no normalized states. A one-dimensional R is permitted, and a higher-dimensional state may have deficient rank.",
+      "clause": "reference-dimensions-and-density-states",
+      "conclusion": "The existential reference and state witnesses place all their ratios in one set for each optimization, allowing reference dimension to vary between witnesses.",
+      "definitions": "PosSemidef and complex trace equal to one are exactly the finite-dimensional density-operator conditions.",
+      "dependencies": "Fintype and DecidableEq supply finite matrix operations. Reindexing by a finite basis preserves positivity, trace, tensor channel action and matrix products.",
+      "hypotheses": "A joint density matrix has both row and column index R × A. The same finite reference is used for both input states and throughout the ratio.",
+      "nonvacuity": "With R one-dimensional and A two-dimensional, any two orthogonal basis projectors are admissible density states and have input conditional gap one.",
+      "quantifiers": "Each of the two ratio sets quantifies over every finite R and over both states independently. Any finite complex Hilbert space can be given an orthonormal basis indexed by a small finite type.",
+      "scope_and_credit": "The reference dimension |R| and both joint states occur in the supremum in Definition 2, Eq. (2.14). The mixed-state scope agrees with Proposition 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero numerator contributes ratio zero when the denominator is positive. Pairs with equal states or any other zero conditional input gap contribute no ratio.",
+      "clause": "conditional-ratio",
+      "conclusion": "Every x in the set equals the indicated output gap divided by the input gap, so the ratio matches Eq. (2.14) after substituting Eγ.",
+      "definitions": "Gap subtracts the reference marginal divergence from the joint-state divergence. It is evaluated on the amplified pair for the numerator and on the input pair for the denominator.",
+      "dependencies": "Eq. (5.1) supplies Eγ, Eq. (2.14) supplies the marginal-subtracted quotient, and Remark 2 gives its admissible denominator.",
+      "hypotheses": "The domain requires a strictly positive input gap. Trace preservation on each block identifies the output marginals used by the Lean numerator with the input marginals displayed in the manuscript.",
+      "nonvacuity": "For identity on two dimensions, a one-dimensional reference and orthogonal basis states have input and output gaps one, giving ratio one.",
+      "quantifiers": "For each fixed channel and γ, the ratio ranges over both density states and all finite reference types subject to the denominator condition.",
+      "scope_and_credit": "The ratio encodes the conditional contraction coefficient introduced by Hirche, George, Nuradha and Wilde. It permits arbitrary input reference marginals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the input is one-dimensional, its reference marginal equals the joint state up to the canonical identification and every denominator vanishes. Both coefficients are zero.",
+      "clause": "admissibility-and-empty-supremum",
+      "conclusion": "Using the common reference marginals and the positive denominator, every ratio lies in [0,1]. Adjoining zero preserves the supremum of each nonempty set and assigns zero to the empty set.",
+      "definitions": "The denominator is a real gap and 0 < gap enforces positivity. The coefficient uses the real supremum of the ratio set with zero adjoined.",
+      "dependencies": "Remark 2 supplies positivity, finiteness and the empty convention. The hockey-stick variational formula (5.2) implies data processing by pulling back effects along the channel adjoint.",
+      "hypotheses": "The two applications of data processing show that the output joint divergence bounds its marginal divergence below and is bounded above by the input joint divergence.",
+      "nonvacuity": "An identity channel and a pair of orthogonal basis states with trivial reference give a denominator of one for every γ ≥ 1.",
+      "quantifiers": "The admissibility filter and the zero convention apply separately to each ratio set at a fixed channel and parameter.",
+      "scope_and_credit": "The empty-optimization rule belongs to the original authors in §2.2, p. 9. Inserting zero realizes that convention in the ordered real number type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure and mixed states can satisfy the test. Equal states of trace one cannot satisfy it, and neither eigenvalue invertibility nor equal reference marginals is required.",
+      "clause": "orthogonal-support",
+      "conclusion": "With the Boolean set to true the implication forces ρσ = 0. With it set to false every otherwise admissible pair is eligible.",
+      "definitions": "For positive semidefinite matrices the support is the range and the kernel is its orthogonal complement. The product ρσ vanishes precisely when the range of σ is contained in the kernel of ρ.",
+      "dependencies": "The equivalence uses the finite-dimensional spectral description of a Hermitian matrix's support and Mathlib matrix multiplication.",
+      "hypotheses": "Both optimizations retain the same density and strict input-gap conditions. The restricted one adds the zero product of the joint matrices.",
+      "nonvacuity": "In input dimension four with trivial reference, half the projector onto the first two basis axes and half the projector onto the other two give a mixed orthogonal pair.",
+      "quantifiers": "The condition applies to the two joint input states for the same finite reference R, and is activated in the restricted ratio set.",
+      "scope_and_credit": "Section 9 asks for orthogonal states and points to Proposition 8, whose following paragraph treats purity as an additional question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes γ = 1, where Proposition 8 gives the trace-distance case. Reference dimension may increase when obtaining a witness for a ratio in the restricted set.",
+      "clause": "coefficient-equality",
+      "conclusion": "The yes answer is expressed by equality of the two conditional coefficients. The subset gives the restricted-to-unrestricted bound, so the substantive direction is the reverse bound.",
+      "definitions": "The false and true arguments denote the original ratio set and its orthogonal-support subset. Each coefficient applies the same real supremum and zero convention.",
+      "dependencies": "Read §9 first bullet with Eq. (2.14), Remark 2, Eq. (5.1) and the conditional part of Proposition 8, Eq. (5.24).",
+      "hypotheses": "Both sides use the same channel, hockey-stick parameter, reference marginal subtraction, and eligibility condition. Orthogonality is the additional restriction on the second side.",
+      "nonvacuity": "For identity on a two-dimensional system with trivial reference, both suprema equal one by the orthogonal basis witness and the upper bound of one.",
+      "quantifiers": "For every finite-dimensional channel and every γ ≥ 1, the equality compares suprema over the same unrestricted family of finite reference dimensions.",
+      "scope_and_credit": "Hirche, George, Nuradha and Wilde posed this conditional reading in arXiv v1. Complete-coefficient reduction and parameter monotonicity have their own source scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6088bfe98504929b0e882fe9ec27a0f89dc10ee5fe3a82ca564c0899d2c5c92",
+  "repository": "lean4human/L4H-20261209-104445-826F-ConditionalHockeyStickOrthogonalReduction",
+  "reviewer_operation": "site-review--SFiYJQn8DlYkVcSuPGHbTENekf4cLddvuCtj6am96U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 9, first bullet, asks whether the hockey-stick contraction optimization can be restricted to orthogonal states and refers back to Proposition 8. For the conditional subquestion, Eq. (2.14) fixes the subtraction at both endpoints, Remark 2 fixes denominator eligibility and the empty convention, and Eq. (5.1) fixes the divergence. The frozen manuscript and target account for each of those conditions and restrict only the input supports in the second supremum. The complete-coefficient reading and the parameter monotonicity question are additional scopes. The conditional γ = 1 specialization is already proved in (5.24).",
+  "source_digest": "a167143b9519433169bbfbef3071926fbf607d60b9326d7560c17e11a7ad31ba",
+  "target_id": "proposition"
+}

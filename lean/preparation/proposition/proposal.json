@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N:A\\to B$ be a finite-dimensional quantum channel and $\\gamma\\ge 1$.",
+      "id": "channel-and-parameter",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (A B : Type) [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ)),\n    (∀ X : CStarMatrix A A ℂ, Matrix.trace (Φ X) = Matrix.trace X) →\n    ∀ γ : ℝ, 1 ≤ γ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For density operators define $E_\\gamma(\\rho\\Vert\\sigma)=\\operatorname{Tr}\\bigl[(\\rho-\\gamma\\sigma)_+\\bigr]$, where $(H)_+$ is the positive part of the Hermitian operator $H$.",
+      "id": "hockey-stick-divergence",
+      "lean_fragment": "noncomputable def HircheConditionalHockeyStick.divergence {n : Type} [Fintype n] [DecidableEq n]\n    (γ : ℝ) (ρ σ : Matrix n n ℂ) : ℝ :=\n  RCLike.re (Matrix.trace ((ρ - γ • σ)⁺))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite-dimensional reference system $R$ and states $\\rho_{RA},\\sigma_{RA}$, let $\\rho_{RB}'=(\\mathrm{id}_R\\otimes N)(\\rho_{RA})$ and $\\sigma_{RB}'=(\\mathrm{id}_R\\otimes N)(\\sigma_{RA})$. Let $\\rho_R$ and $\\sigma_R$ be their input reference marginals.",
+      "id": "reference-action-and-marginals",
+      "lean_fragment": "noncomputable def HircheConditionalHockeyStick.marginal {R A : Type} [Fintype A]\n    (X : Matrix (R × A) (R × A) ℂ) : Matrix R R ℂ :=\n  fun r s => ∑ a, X (r, a) (s, a)\n\n/-- Apply the channel to each block indexed by two reference indices. -/\nnoncomputable def HircheConditionalHockeyStick.amplify {R A B : Type}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n    (X : Matrix (R × A) (R × A) ℂ) : Matrix (R × B) (R × B) ℂ :=\n  fun i j => Φ (CStarMatrix.ofMatrix fun a b => X (i.1, a) (j.1, b)) i.2 j.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reference dimension ranges over all finite dimensions in both optimizations. Density operators are positive semidefinite with trace one and may be mixed or singular.",
+      "id": "reference-dimensions-and-density-states",
+      "lean_fragment": "  {x | ∃ (R : Type) (fR : Fintype R) (dR : DecidableEq R),\n      letI := fR\n      letI := dR\n      ∃ ρ σ : Matrix (R × A) (R × A) ℂ,\n        ρ.PosSemidef ∧ ρ.trace = 1 ∧ σ.PosSemidef ∧ σ.trace = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conditional hockey-stick contraction coefficient is the supremum, over all such $R$ and admissible pairs, of\n$$\n\\frac{E_\\gamma(\\rho_{RB}'\\Vert\\sigma_{RB}')-E_\\gamma(\\rho_R\\Vert\\sigma_R)}\n     {E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})-E_\\gamma(\\rho_R\\Vert\\sigma_R)}.\n$$",
+      "id": "conditional-ratio",
+      "lean_fragment": "noncomputable def HircheConditionalHockeyStick.gap {R A : Type}\n    [Fintype R] [DecidableEq R] [Fintype A] [DecidableEq A]\n    (γ : ℝ) (ρ σ : Matrix (R × A) (R × A) ℂ) : ℝ :=\n  divergence γ ρ σ - divergence γ (marginal ρ) (marginal σ)\n\n/-- Conditional ratios over all finite reference dimensions. -/\nnoncomputable def HircheConditionalHockeyStick.ratios {A B : Type}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n    (γ : ℝ) (orthogonalOnly : Bool) : Set ℝ :=\n  {x | ∃ (R : Type) (fR : Fintype R) (dR : DecidableEq R),\n      letI := fR\n      letI := dR\n      ∃ ρ σ : Matrix (R × A) (R × A) ℂ,\n        ρ.PosSemidef ∧ ρ.trace = 1 ∧ σ.PosSemidef ∧ σ.trace = 1 ∧\n        (orthogonalOnly = true → ρ * σ = 0) ∧\n        0 < gap γ ρ σ ∧\n        x = gap γ (amplify Φ ρ) (amplify Φ σ) / gap γ ρ σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Admissibility requires a strictly positive finite denominator. The hockey-stick divergence is finite in finite dimension. An empty optimization has value zero.",
+      "id": "admissibility-and-empty-supremum",
+      "lean_fragment": "        0 < gap γ ρ σ ∧\n        x = gap γ (amplify Φ ρ) (amplify Φ σ) / gap γ ρ σ}\n\n/-- Adjoin zero to implement the paper's empty-optimization convention. -/\nnoncomputable def HircheConditionalHockeyStick.coefficient {A B : Type}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n    (γ : ℝ) (orthogonalOnly : Bool) : ℝ :=\n  sSup (insert 0 (ratios Φ γ orthogonalOnly))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does this coefficient have the same value if the supremum is restricted to pairs with orthogonal supports, equivalently $\\rho_{RA}\\sigma_{RA}=0$?",
+      "id": "orthogonal-support",
+      "lean_fragment": "      ∃ ρ σ : Matrix (R × A) (R × A) ℂ,\n        ρ.PosSemidef ∧ ρ.trace = 1 ∧ σ.PosSemidef ∧ σ.trace = 1 ∧\n        (orthogonalOnly = true → ρ * σ = 0) ∧\n        0 < gap γ ρ σ ∧\n        x = gap γ (amplify Φ ρ) (amplify Φ σ) / gap γ ρ σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does this coefficient have the same value if the supremum is restricted to pairs with orthogonal supports, equivalently $\\rho_{RA}\\sigma_{RA}=0$?",
+      "id": "coefficient-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (A B : Type) [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ)),\n    (∀ X : CStarMatrix A A ℂ, Matrix.trace (Φ X) = Matrix.trace X) →\n    ∀ γ : ℝ, 1 ≤ γ →\n      HircheConditionalHockeyStick.coefficient Φ γ false =\n        HircheConditionalHockeyStick.coefficient Φ γ true",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-088296763c186f095111b26da0f0ccc54f503a3c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the affirmative equality of the conditional coefficients for every finite-dimensional quantum channel and γ ≥ 1, with both optimizations ranging over all finite quantum reference dimensions.",
+      "credit": "Christoph Hirche, Ian George, Theshani Nuradha and Mark M. Wilde pose the question in arXiv:2608.27171v1, §9 first bullet, and prove the trace-distance case in Proposition 8. The TrureTuring dossier records a subsequent formal result for the conditional ratio sets.",
+      "motivation": "Proposition 8 reduces the trace-distance optimization to orthogonal input states. The authors ask whether this reduction extends to the conditional coefficient for the full hockey-stick family.",
+      "statement": "Let $N:A\\to B$ be a finite-dimensional quantum channel and $\\gamma\\ge 1$. For density operators define $E_\\gamma(\\rho\\Vert\\sigma)=\\operatorname{Tr}\\bigl[(\\rho-\\gamma\\sigma)_+\\bigr]$, where $(H)_+$ is the positive part of the Hermitian operator $H$. For a finite-dimensional reference system $R$ and states $\\rho_{RA},\\sigma_{RA}$, let $\\rho_{RB}'=(\\mathrm{id}_R\\otimes N)(\\rho_{RA})$ and $\\sigma_{RB}'=(\\mathrm{id}_R\\otimes N)(\\sigma_{RA})$. Let $\\rho_R$ and $\\sigma_R$ be their input reference marginals. The conditional hockey-stick contraction coefficient is the supremum, over all such $R$ and admissible pairs, of\n$$\n\\frac{E_\\gamma(\\rho_{RB}'\\Vert\\sigma_{RB}')-E_\\gamma(\\rho_R\\Vert\\sigma_R)}\n     {E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})-E_\\gamma(\\rho_R\\Vert\\sigma_R)}.\n$$\nDoes this coefficient have the same value if the supremum is restricted to pairs with orthogonal supports, equivalently $\\rho_{RA}\\sigma_{RA}=0$?",
+      "title": "Orthogonal-state reduction for the conditional hockey-stick contraction coefficient"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定肯定方向，断言任意有限维量子信道和任意实参数 γ ≥ 1 的两个条件收缩系数相等。两种优化均遍历所有有限维量子参照系统。",
+      "credit": "Christoph Hirche、Ian George、Theshani Nuradha 和 Mark M. Wilde 在 arXiv:2608.27171v1 第 9 节第一条提出问题，并在命题 8 证明迹距离情形。TrureTuring 档案登记了关于条件比值集合的后续形式化结果。",
+      "motivation": "命题 8 将迹距离的条件收缩系数约化到正交输入态。作者询问这一约化能否延伸到整族曲棍球杆散度。",
+      "statement": "设 $N:A\\to B$ 为有限维量子信道，$\\gamma\\ge 1$。对密度算符定义曲棍球杆散度 $E_\\gamma(\\rho\\Vert\\sigma)=\\operatorname{Tr}\\bigl[(\\rho-\\gamma\\sigma)_+\\bigr]$，其中 $(H)_+$ 为厄米算符 $H$ 的正部。取有限维参照系统 $R$ 及状态 $\\rho_{RA},\\sigma_{RA}$，令 $\\rho_{RB}'=(\\mathrm{id}_R\\otimes N)(\\rho_{RA})$、$\\sigma_{RB}'=(\\mathrm{id}_R\\otimes N)(\\sigma_{RA})$，并记输入的参照边缘态为 $\\rho_R,\\sigma_R$。条件曲棍球杆收缩系数是下式在所有此类 $R$ 及允许的状态对上取的上确界。\n$$\n\\frac{E_\\gamma(\\rho_{RB}'\\Vert\\sigma_{RB}')-E_\\gamma(\\rho_R\\Vert\\sigma_R)}\n     {E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})-E_\\gamma(\\rho_R\\Vert\\sigma_R)}\n$$\n若只对支撑空间正交的状态对取上确界，即要求 $\\rho_{RA}\\sigma_{RA}=0$，系数是否相同？",
+      "title": "条件曲棍球杆收缩系数的正交态约化"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-104445-826F-ConditionalHockeyStickOrthogonalReduction",
+  "review_scope": {
+    "boundary_cases": "γ = 1 gives trace distance. A reference of dimension one is allowed, and all empty admissible sets have coefficient zero. Singular and mixed density matrices are included.",
+    "correspondence": {
+      "conclusion": "For each channel and γ, the original conditional supremum equals the one restricted to pairs of joint input states whose supports are orthogonal.",
+      "correspondence": "The English and Chinese statements match the frozen target on the ordered divergence, channel and parameter, admissible pairs, reference quantifiers, marginal subtraction, zero convention and direction of the equality.",
+      "definitions": "Definition 2 and Remark 1 give the conditional ratio as joint divergence minus reference divergence at both endpoints. Equation (5.1) defines the hockey-stick divergence using the positive part of the Hermitian difference.",
+      "hypotheses": "The systems and reference are finite, the channel is completely positive and trace preserving, γ is real with γ ≥ 1, and both joint states have trace one and are positive semidefinite. Remark 2 restricts the denominator to strictly positive finite values.",
+      "reviewer": "site-review--SFiYJQn8DlYkVcSuPGHbTENekf4cLddvuCtj6am96U",
+      "scope": "The registration covers the conditional orthogonal-support subquestion of §9 first bullet, extending §5 Proposition 8 (5.24). The complete coefficient, purity of the optimizing states, and dependence on γ have separate coordinates.",
+      "source_statement": "In arXiv:2608.27171v1, §9 first bullet, p. 72, the authors ask whether orthogonal states suffice for the hockey-stick contraction optimization, referring to Proposition 8. This registration uses the conditional coefficient in Eq. (2.14)."
+    },
+    "dependencies": "The source correspondence uses arXiv v1 §§2.1–2.2, Eqs. (2.14)–(2.16), Remark 2, Eqs. (5.1)–(5.2), Proposition 8 and §9 first bullet. The target uses Mathlib matrix order, C-star matrices and completely positive maps.",
+    "domains": "Finite complex matrix algebras for input, output and unrestricted finite quantum reference systems. For each reference, the two input states range over positive semidefinite trace-one matrices on the joint system.",
+    "nonvacuity": "Use identity on a two-dimensional system, a trivial reference and orthogonal basis projectors. Both gaps equal one for all γ ≥ 1. The ratio one attains the upper bound from data processing.",
+    "preparer": "site-publication-088296763c186f095111b26da0f0ccc54f503a3c",
+    "reviewer": "site-review--SFiYJQn8DlYkVcSuPGHbTENekf4cLddvuCtj6am96U",
+    "source_sha256": "a167143b9519433169bbfbef3071926fbf607d60b9326d7560c17e11a7ad31ba",
+    "target_digest": "1ba0fba6c563ca2920e826e96c4c1d5f1aaffed0262f2120ec91231d428a82aa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Hirche",
+      "Ian George",
+      "Theshani Nuradha",
+      "Mark M. Wilde"
+    ],
+    "locator": "§9, first bullet (conditional coefficient), p. 72. See §2.2, Eq. (2.14) and Remark 2, pp. 8–9, and §5, Eq. (5.1), p. 37, and Proposition 8 and Remark 6, p. 40.",
+    "path": "README.md",
+    "prior_credit": "Hirche, George, Nuradha, and Wilde prove the trace-distance case (γ = 1) in Proposition 8 and pose the hockey-stick question in §9. TrureTuring supplies a formal proof that every admissible conditional ratio is reproduced by an orthogonal pair on a finite reference space. It also proves that the conditional ratio set is independent of γ on [1, ∞).",
+    "revision": "088296763c186f095111b26da0f0ccc54f503a3c",
+    "sha256": "a167143b9519433169bbfbef3071926fbf607d60b9326d7560c17e11a7ad31ba"
+  },
+  "source_digest": "a167143b9519433169bbfbef3071926fbf607d60b9326d7560c17e11a7ad31ba",
+  "sources": {
+    "README.md": {
+      "sha256": "a167143b9519433169bbfbef3071926fbf607d60b9326d7560c17e11a7ad31ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap\nimport Mathlib.Analysis.CStarAlgebra.CStarMatrix\nimport Mathlib.Analysis.Matrix.Order\n\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\n/-- The trace of the positive part of `ρ - γ • σ`. -/\nnoncomputable def HircheConditionalHockeyStick.divergence {n : Type} [Fintype n] [DecidableEq n]\n    (γ : ℝ) (ρ σ : Matrix n n ℂ) : ℝ :=\n  RCLike.re (Matrix.trace ((ρ - γ • σ)⁺))\n\n/-- The marginal on the reference system, with the reference index first. -/\nnoncomputable def HircheConditionalHockeyStick.marginal {R A : Type} [Fintype A]\n    (X : Matrix (R × A) (R × A) ℂ) : Matrix R R ℂ :=\n  fun r s => ∑ a, X (r, a) (s, a)\n\n/-- Apply the channel to each block indexed by two reference indices. -/\nnoncomputable def HircheConditionalHockeyStick.amplify {R A B : Type}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n    (X : Matrix (R × A) (R × A) ℂ) : Matrix (R × B) (R × B) ℂ :=\n  fun i j => Φ (CStarMatrix.ofMatrix fun a b => X (i.1, a) (j.1, b)) i.2 j.2\n\nopen HircheConditionalHockeyStick\n\nnoncomputable def HircheConditionalHockeyStick.gap {R A : Type}\n    [Fintype R] [DecidableEq R] [Fintype A] [DecidableEq A]\n    (γ : ℝ) (ρ σ : Matrix (R × A) (R × A) ℂ) : ℝ :=\n  divergence γ ρ σ - divergence γ (marginal ρ) (marginal σ)\n\n/-- Conditional ratios over all finite reference dimensions. -/\nnoncomputable def HircheConditionalHockeyStick.ratios {A B : Type}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n    (γ : ℝ) (orthogonalOnly : Bool) : Set ℝ :=\n  {x | ∃ (R : Type) (fR : Fintype R) (dR : DecidableEq R),\n      letI := fR\n      letI := dR\n      ∃ ρ σ : Matrix (R × A) (R × A) ℂ,\n        ρ.PosSemidef ∧ ρ.trace = 1 ∧ σ.PosSemidef ∧ σ.trace = 1 ∧\n        (orthogonalOnly = true → ρ * σ = 0) ∧\n        0 < gap γ ρ σ ∧\n        x = gap γ (amplify Φ ρ) (amplify Φ σ) / gap γ ρ σ}\n\n/-- Adjoin zero to implement the paper's empty-optimization convention. -/\nnoncomputable def HircheConditionalHockeyStick.coefficient {A B : Type}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ))\n    (γ : ℝ) (orthogonalOnly : Bool) : ℝ :=\n  sSup (insert 0 (ratios Φ γ orthogonalOnly))\n\n/-- Conditional interpretation of the first question in Section 9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A B : Type) [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (Φ : CompletelyPositiveMap (CStarMatrix A A ℂ) (CStarMatrix B B ℂ)),\n    (∀ X : CStarMatrix A A ℂ, Matrix.trace (Φ X) = Matrix.trace X) →\n    ∀ γ : ℝ, 1 ≤ γ →\n      HircheConditionalHockeyStick.coefficient Φ γ false =\n        HircheConditionalHockeyStick.coefficient Φ γ true\n",
+    "state": "preparing",
+    "target_digest": "1ba0fba6c563ca2920e826e96c4c1d5f1aaffed0262f2120ec91231d428a82aa"
+  },
+  "target_id": "proposition"
+}
