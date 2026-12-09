@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-104445-826F-ConditionalHockeyStickOrthogonalReduction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N:A\\to B$ be a finite-dimensional quantum channel and $\\gamma\\ge 1$. For density operators define $E_\\gamma(\\rho\\Vert\\sigma)=\\operatorname{Tr}\\bigl[(\\rho-\\gamma\\sigma)_+\\bigr]$, where $(H)_+$ is the positive part of the Hermitian operator $H$. For a finite-dimensional reference system $R$ and states $\\rho_{RA},\\sigma_{RA}$, let $\\rho_{RB}'=(\\mathrm{id}_R\\otimes N)(\\rho_{RA})$ and $\\sigma_{RB}'=(\\mathrm{id}_R\\otimes N)(\\sigma_{RA})$. Let $\\rho_R$ and $\\sigma_R$ be their input reference marginals. The conditional hockey-stick contraction coefficient is the supremum, over all such $R$ and admissible pairs, of\n$$\n\\frac{E_\\gamma(\\rho_{RB}'\\Vert\\sigma_{RB}')-E_\\gamma(\\rho_R\\Vert\\sigma_R)}\n     {E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})-E_\\gamma(\\rho_R\\Vert\\sigma_R)}.\n$$\nDoes this coefficient have the same value if the supremum is restricted to pairs with orthogonal supports, equivalently $\\rho_{RA}\\sigma_{RA}=0$?",
+          "title": "Orthogonal-state reduction for the conditional hockey-stick contraction coefficient",
+          "value": "An affirmative answer permits the conditional contraction coefficient of a channel with quantum side information to be evaluated using only pairs of states with disjoint supports, even when the reference dimension is unrestricted."
+        },
+        "zh": {
+          "statement": "设 $N:A\\to B$ 为有限维量子信道，$\\gamma\\ge 1$。对密度算符定义曲棍球杆散度 $E_\\gamma(\\rho\\Vert\\sigma)=\\operatorname{Tr}\\bigl[(\\rho-\\gamma\\sigma)_+\\bigr]$，其中 $(H)_+$ 为厄米算符 $H$ 的正部。取有限维参照系统 $R$ 及状态 $\\rho_{RA},\\sigma_{RA}$，令 $\\rho_{RB}'=(\\mathrm{id}_R\\otimes N)(\\rho_{RA})$、$\\sigma_{RB}'=(\\mathrm{id}_R\\otimes N)(\\sigma_{RA})$，并记输入的参照边缘态为 $\\rho_R,\\sigma_R$。条件曲棍球杆收缩系数是下式在所有此类 $R$ 及允许的状态对上取的上确界。\n$$\n\\frac{E_\\gamma(\\rho_{RB}'\\Vert\\sigma_{RB}')-E_\\gamma(\\rho_R\\Vert\\sigma_R)}\n     {E_\\gamma(\\rho_{RA}\\Vert\\sigma_{RA})-E_\\gamma(\\rho_R\\Vert\\sigma_R)}\n$$\n若只对支撑空间正交的状态对取上确界，即要求 $\\rho_{RA}\\sigma_{RA}=0$，系数是否相同？",
+          "title": "条件曲棍球杆收缩系数的正交态约化",
+          "value": "若答案为是，即使参照系统的维数没有统一上界，量子边信息下的条件收缩系数也可以只用支撑空间正交的状态对求得。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Hirche",
+          "Ian George",
+          "Theshani Nuradha",
+          "Mark M. Wilde"
+        ],
+        "locator": "§9, first bullet (conditional coefficient), p. 72. See §2.2, Eq. (2.14) and Remark 2, pp. 8–9, and §5, Eq. (5.1), p. 37, and Proposition 8 and Remark 6, p. 40.",
+        "path": "README.md",
+        "prior_credit": "Hirche, George, Nuradha, and Wilde prove the trace-distance case (γ = 1) in Proposition 8 and pose the hockey-stick question in §9. TrureTuring supplies a formal proof that every admissible conditional ratio is reproduced by an orthogonal pair on a finite reference space. It also proves that the conditional ratio set is independent of γ on [1, ∞).",
+        "revision": "088296763c186f095111b26da0f0ccc54f503a3c",
+        "sha256": "a167143b9519433169bbfbef3071926fbf607d60b9326d7560c17e11a7ad31ba"
+      },
+      "state": "preparing",
+      "target_digest": "1ba0fba6c563ca2920e826e96c4c1d5f1aaffed0262f2120ec91231d428a82aa"
+    }
+  }
 }
