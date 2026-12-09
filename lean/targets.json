@@ -24,6 +24,30 @@
           "value": "若答案为是，即使参照系统的维数没有统一上界，量子边信息下的条件收缩系数也可以只用支撑空间正交的状态对求得。"
         }
       },
+      "review": {
+        "boundary_cases": "γ = 1 gives trace distance. A reference of dimension one is allowed, and all empty admissible sets have coefficient zero. Singular and mixed density matrices are included.",
+        "correspondence": {
+          "conclusion": "For each channel and γ, the original conditional supremum equals the one restricted to pairs of joint input states whose supports are orthogonal.",
+          "correspondence": "The English and Chinese statements match the frozen target on the ordered divergence, channel and parameter, admissible pairs, reference quantifiers, marginal subtraction, zero convention and direction of the equality.",
+          "definitions": "Definition 2 and Remark 1 give the conditional ratio as joint divergence minus reference divergence at both endpoints. Equation (5.1) defines the hockey-stick divergence using the positive part of the Hermitian difference.",
+          "hypotheses": "The systems and reference are finite, the channel is completely positive and trace preserving, γ is real with γ ≥ 1, and both joint states have trace one and are positive semidefinite. Remark 2 restricts the denominator to strictly positive finite values.",
+          "reviewer": "site-review--SFiYJQn8DlYkVcSuPGHbTENekf4cLddvuCtj6am96U",
+          "scope": "The registration covers the conditional orthogonal-support subquestion of §9 first bullet, extending §5 Proposition 8 (5.24). The complete coefficient, purity of the optimizing states, and dependence on γ have separate coordinates.",
+          "source_statement": "In arXiv:2608.27171v1, §9 first bullet, p. 72, the authors ask whether orthogonal states suffice for the hockey-stick contraction optimization, referring to Proposition 8. This registration uses the conditional coefficient in Eq. (2.14)."
+        },
+        "dependencies": "The source correspondence uses arXiv v1 §§2.1–2.2, Eqs. (2.14)–(2.16), Remark 2, Eqs. (5.1)–(5.2), Proposition 8 and §9 first bullet. The target uses Mathlib matrix order, C-star matrices and completely positive maps.",
+        "domains": "Finite complex matrix algebras for input, output and unrestricted finite quantum reference systems. For each reference, the two input states range over positive semidefinite trace-one matrices on the joint system.",
+        "evidence": {
+          "audit_sha256": "2d65f13214a92283f5975c75244f6b512950cc9394e511938e6c86606578639f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6088bfe98504929b0e882fe9ec27a0f89dc10ee5fe3a82ca564c0899d2c5c92"
+        },
+        "nonvacuity": "Use identity on a two-dimensional system, a trivial reference and orthogonal basis projectors. Both gaps equal one for all γ ≥ 1. The ratio one attains the upper bound from data processing.",
+        "preparer": "site-publication-088296763c186f095111b26da0f0ccc54f503a3c",
+        "reviewer": "site-review--SFiYJQn8DlYkVcSuPGHbTENekf4cLddvuCtj6am96U",
+        "source_sha256": "a167143b9519433169bbfbef3071926fbf607d60b9326d7560c17e11a7ad31ba",
+        "target_digest": "1ba0fba6c563ca2920e826e96c4c1d5f1aaffed0262f2120ec91231d428a82aa"
+      },
       "source": {
         "authors": [
           "Christoph Hirche",
@@ -37,7 +61,7 @@
         "revision": "088296763c186f095111b26da0f0ccc54f503a3c",
         "sha256": "a167143b9519433169bbfbef3071926fbf607d60b9326d7560c17e11a7ad31ba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ba0fba6c563ca2920e826e96c4c1d5f1aaffed0262f2120ec91231d428a82aa"
     }
   }
